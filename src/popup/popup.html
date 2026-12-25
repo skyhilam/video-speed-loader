@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>極速影載</title>
+    <link rel="stylesheet" href="./popup.css" />
+    <link rel="stylesheet" href="./controls.css" />
+    <link rel="stylesheet" href="./switch.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="header">
+        <div class="title-wrap">
+          <div class="title-row">
+            <h1 class="title">極速影載</h1>
+            <span id="stateBadge" class="state-badge">載入中</span>
+          </div>
+          <p id="siteLabel" class="subtitle">偵測網站中…</p>
+        </div>
+        <label class="switch" title="全域加速開關">
+          <input id="globalToggle" type="checkbox" aria-label="全域加速開關" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <p id="notice" class="notice hidden" role="status" aria-live="polite"></p>
+
+      <section id="siteCard" class="card">
+        <div class="row">
+          <span id="siteToggleLabel" class="label">目前網站加速</span>
+          <label class="switch small">
+            <input id="siteToggle" type="checkbox" aria-labelledby="siteToggleLabel" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span id="hitRateValue" class="stat-value mono muted">0%</span>
+            <span class="stat-label">快取命中率</span>
+          </div>
+          <div class="stat-box">
+            <span id="hitMissValue" class="stat-value mono muted">0 / 0</span>
+            <span class="stat-label">命中 / 未命中</span>
+          </div>
+          <div class="stat-box">
+            <span id="prefetchValue" class="stat-value mono muted">0</span>
+            <span class="stat-label">已預載分片</span>
+          </div>
+        </div>
+        <div class="meta-row">
+          <span>偵測類型</span>
+          <span id="kindsValue" class="badge">暫無</span>
+        </div>
+        <p id="iframeRow" class="meta-row sub hidden"></p>
+        <p id="diagRow" class="meta-row warn-text hidden"></p>
+      </section>
+
+      <section class="card">
+        <div class="meta-row">
+          <span>本站快取 / 單站上限</span>
+          <span id="storageText" class="mono">0 KB / 500 MB</span>
+        </div>
+        <div
+          id="storageTrack"
+          class="progress-track"
+          role="progressbar"
+          aria-label="本站快取容量使用率"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="storageBar" class="progress-fill"></div>
+        </div>
+        <div class="meta-row sub">
+          <span id="entryText">0 個分片</span>
+          <span id="globalStorageText">全域 0 KB（0 網站）</span>
+        </div>
+      </section>
+
+      <section class="card controls">
+        <div class="control-row">
+          <label for="maxCacheSelect">單站容量上限</label>
+          <select id="maxCacheSelect">
+            <option value="200">200 MB</option>
+            <option value="500">500 MB</option>
+            <option value="1024">1 GB</option>
+            <option value="2048">2 GB</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label for="concurrencyInput">並發數</label>
+          <div class="range-wrap">
+            <input id="concurrencyInput" type="range" min="1" max="6" step="1" />
+            <span id="concurrencyValue" class="mono range-num">3</span>
+          </div>
+        </div>
+        <div class="control-row">
+          <label for="lookaheadInput">預載段數</label>
+          <div class="range-wrap">
+            <input id="lookaheadInput" type="range" min="1" max="12" step="1" />
+            <span id="lookaheadValue" class="mono range-num">5</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="actions">
+        <button id="clearSiteBtn" type="button" class="btn secondary">清除本站快取</button>
+        <button id="clearAllBtn" type="button" class="btn danger">清除全部快取</button>
+      </footer>
+      <p id="statusMsg" class="status-msg" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>

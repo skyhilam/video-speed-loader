@@ -1,0 +1,77 @@
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.switch.small {
+  width: 34px;
+  height: 18px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #475569;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.slider::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 140ms ease;
+}
+
+.switch.small .slider::before {
+  width: 12px;
+  height: 12px;
+}
+
+.switch input:checked + .slider {
+  background: var(--accent);
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(18px);
+}
+
+.switch.small input:checked + .slider::before {
+  transform: translateX(16px);
+}
+
+/* 保留清晰軌道與圓點對比度，唔用低透明度令開關隱形 */
+.switch input:disabled + .slider {
+  background: #334155;
+  border: 1px solid #64748b;
+  cursor: not-allowed;
+}
+
+.switch input:disabled + .slider::before {
+  background: #94a3b8;
+  top: 2px;
+  left: 2px;
+}
+
+.switch input:focus-visible + .slider,
+.btn:focus-visible,
+select:focus-visible,
+input[type='range']:focus-visible {
+  outline: 2px solid #5eead4;
+  outline-offset: 2px;
+}

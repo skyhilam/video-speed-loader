@@ -1,0 +1,111 @@
+.badge {
+  background: var(--accent-dim);
+  color: #ccfbf1;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.badge.muted {
+  background: #334155;
+  color: #cbd5e1;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.range-num {
+  min-width: 22px;
+  text-align: right;
+}
+
+.progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 160ms ease;
+}
+
+.controls select {
+  background: #0f172a;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.range-wrap input[type='range'] {
+  width: 116px;
+  accent-color: var(--accent);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn.secondary {
+  background: #334155;
+  color: var(--text);
+}
+
+.btn.danger {
+  background: #881337;
+  color: #ffe4e6;
+}
+
+.btn.danger.confirming {
+  background: #be123c;
+  border-color: #fda4af;
+}
+
+/* 置於按鈕變體之後以確保禁用狀態樣式必然生效 */
+.btn:disabled,
+.btn.secondary:disabled,
+.btn.danger:disabled {
+  background: #1e293b;
+  color: #94a3b8;
+  border-color: #334155;
+  cursor: not-allowed;
+}
+
+.status-msg {
+  margin: 0;
+  min-height: 16px;
+  font-size: 11px;
+  text-align: center;
+  color: var(--accent);
+}
+
+.status-msg.warn {
+  color: var(--warn);
+}
+
+.status-msg.err {
+  color: var(--danger);
+}
