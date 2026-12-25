@@ -28,7 +28,7 @@ const sharedRules = {
 
 export default [
   {
-    ignores: ['dist/**', 'node_modules/**'],
+    ignores: ['dist/**', 'node_modules/**', 'video-speed-loader-*/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.strict,
