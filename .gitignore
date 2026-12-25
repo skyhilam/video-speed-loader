@@ -1,3 +1,6 @@
 node_modules/
 dist/
 .DS_Store
+video-speed-loader-*/
+video-speed-loader-*.zip
+video-speed-loader-*.zip.sha256

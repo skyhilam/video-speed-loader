@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Chrome MV3 擴充功能：並發分段預載與本地持久快取，加速網上睇片載入並解決刷新重載問題。",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=24.0.0"
   },
